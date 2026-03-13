@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Perfil | AprendeFacil</title>
+
+<link rel="stylesheet" href="perfil.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">
+Aprende<span>Facil</span>
+</div>
+
+<nav>
+
+<a href="index.html">Inicio</a>
+<a href="cursos.html">Cursos</a>
+<a href="progreso.html">Progreso</a>
+<a href="perfil.html" class="active">Perfil</a>
+
+</nav>
+
+<div class="user-panel">
+
+<span id="usuarioNombre"></span>
+
+<button onclick="cerrarSesion()" class="logout">
+Cerrar sesión
+</button>
+
+</div>
+
+</header>
+
+
+<section class="perfil">
+
+<div class="card-perfil">
+
+<img id="fotoPerfil" src="img/perfil.png">
+
+<input type="file" id="subirFoto">
+
+<h2 id="nombre"></h2>
+
+<p id="correo"></p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>🎯 Objetivo de aprendizaje</h3>
+
+<textarea id="objetivo"></textarea>
+
+<button onclick="guardarObjetivo()">Guardar</button>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>📊 Tu progreso</h3>
+
+<div class="barra">
+
+<div id="barra"></div>
+
+</div>
+
+<p id="porcentaje"></p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>📚 Cursos activos</h3>
+
+<ul id="cursosActivos"></ul>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>🏅 Logros</h3>
+
+<ul id="logros">
+
+<li>🔒 Completa tu primer módulo</li>
+<li>🔒 50% del curso</li>
+<li>🔒 100% del curso</li>
+
+</ul>
+
+</div>
+
+
+</section>
+
+
+<script>
+
+/* SESION */
+
+let sesion = JSON.parse(localStorage.getItem("sesion"))
+
+if(!sesion){
+window.location.href="login.html"
+}
+
+document.getElementById("usuarioNombre").innerHTML =
+"👋 "+sesion.nombre
+
+document.getElementById("nombre").innerHTML =
+sesion.nombre
+
+document.getElementById("correo").innerHTML =
+sesion.correo
+
+
+
+/* FOTO PERFIL */
+
+let fotos = JSON.parse(localStorage.getItem("fotos")) || {}
+
+if(fotos[sesion.correo]){
+document.getElementById("fotoPerfil").src = fotos[sesion.correo]
+}
+
+document.getElementById("subirFoto").addEventListener("change", function(){
+
+let reader = new FileReader()
+
+reader.onload = function(e){
+
+document.getElementById("fotoPerfil").src = e.target.result
+
+fotos[sesion.correo] = e.target.result
+
+localStorage.setItem("fotos", JSON.stringify(fotos))
+
+}
+
+reader.readAsDataURL(this.files[0])
+
+})
+
+
+
+/* OBJETIVO */
+
+let objetivos = JSON.parse(localStorage.getItem("objetivos")) || {}
+
+if(objetivos[sesion.correo]){
+document.getElementById("objetivo").value = objetivos[sesion.correo]
+}
+
+function guardarObjetivo(){
+
+objetivos[sesion.correo] =
+document.getElementById("objetivo").value
+
+localStorage.setItem("objetivos", JSON.stringify(objetivos))
+
+alert("Objetivo guardado")
+
+}
+
+
+
+/* PROGRESO */
+
+let progreso = JSON.parse(localStorage.getItem("progreso")) || {}
+
+let usuario = progreso[sesion.correo] || {}
+
+let prog = usuario.programacion_mod1 || 0
+let red = usuario.redes_mod1 || 0
+let ele = usuario.electronica_mod1 || 0
+
+let promedio = Math.round((prog+red+ele)/3)
+
+document.getElementById("barra").style.width =
+promedio+"%"
+
+document.getElementById("porcentaje").innerHTML =
+promedio+"% completado"
+
+
+
+/* CURSOS ACTIVOS */
+
+let lista = document.getElementById("cursosActivos")
+
+if(prog>0){
+lista.innerHTML+="<li>💻 Programación</li>"
+}
+
+if(red>0){
+lista.innerHTML+="<li>🌐 Redes</li>"
+}
+
+if(ele>0){
+lista.innerHTML+="<li>⚡ Electrónica</li>"
+}
+
+
+
+/* LOGROS */
+
+let logros = document.getElementById("logros")
+
+if(promedio>=10){
+logros.children[0].innerHTML="🏆 Primer módulo completado"
+}
+
+if(promedio>=50){
+logros.children[1].innerHTML="🏆 50% alcanzado"
+}
+
+if(promedio==100){
+logros.children[2].innerHTML="🏆 Curso terminado"
+}
+
+
+
+/* CERRAR SESION */
+
+function cerrarSesion(){
+
+localStorage.removeItem("sesion")
+
+window.location.href="login.html"
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Panel Administrador | AprendeFacil</title>
+
+<link rel="stylesheet" href="admin.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">
+Aprende<span>Facil</span>
+</div>
+
+<nav>
+
+<a href="index.html">Inicio</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="admin.html" class="active">Admin</a>
+
+</nav>
+
+</header>
+
+
+<section class="panel">
+
+<h1>Panel Administrador</h1>
+
+<p>
+Control total de la plataforma AprendeFacil
+</p>
+
+</section>
+
+
+<section class="estadisticas">
+
+<div class="card">
+<h3>Usuarios registrados</h3>
+<p id="totalUsuarios">0</p>
+</div>
+
+<div class="card">
+<h3>Promedio progreso</h3>
+<p id="promedioProgreso">0%</p>
+</div>
+
+</section>
+
+
+<section class="tablaUsuarios">
+
+<h2>Usuarios registrados</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Nombre</th>
+<th>Correo</th>
+<th>Contraseña</th>
+<th>Programación</th>
+<th>Redes</th>
+<th>Electrónica</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaUsuarios">
+
+</tbody>
+
+</table>
+
+</section>
+
+
+<script>
+
+/* BASE DE DATOS */
+
+let usuarios = JSON.parse(localStorage.getItem("usuarios")) || []
+let progreso = JSON.parse(localStorage.getItem("progreso")) || {}
+
+
+/* ESTADISTICAS */
+
+document.getElementById("totalUsuarios").innerHTML = usuarios.length
+
+
+let suma = 0
+let contador = 0
+
+
+/* TABLA */
+
+let tabla = document.getElementById("tablaUsuarios")
+
+usuarios.forEach(u => {
+
+let prog = progreso[u.correo]?.programacion_mod1 || 0
+let red = progreso[u.correo]?.redes_mod1 || 0
+let ele = progreso[u.correo]?.electronica_mod1 || 0
+
+let prom = Math.round((prog+red+ele)/3)
+
+suma += prom
+contador++
+
+let fila = `
+
+<tr>
+
+<td>${u.nombre}</td>
+<td>${u.correo}</td>
+<td>${u.password}</td>
+
+<td>${prog}%</td>
+<td>${red}%</td>
+<td>${ele}%</td>
+
+<td>
+<button onclick="eliminarUsuario('${u.correo}')">Eliminar</button>
+<button onclick="cambiarPassword('${u.correo}')">Cambiar contraseña</button>
+</td>
+
+</tr>
+
+`
+
+tabla.innerHTML += fila
+
+})
+
+
+/* PROMEDIO GENERAL */
+
+let promedio = 0
+
+if(contador>0){
+promedio = Math.round(suma/contador)
+}
+
+document.getElementById("promedioProgreso").innerHTML = promedio + "%"
+
+function eliminarUsuario(correo){
+
+let confirmar = confirm("¿Seguro que quieres eliminar este usuario?")
+
+if(!confirmar) return
+
+let usuarios = JSON.parse(localStorage.getItem("usuarios")) || []
+
+usuarios = usuarios.filter(u => u.correo !== correo)
+
+localStorage.setItem("usuarios", JSON.stringify(usuarios))
+
+alert("Usuario eliminado")
+
+location.reload()
+
+}
+
+
+
+function cambiarPassword(correo){
+
+let nueva = prompt("Nueva contraseña:")
+
+if(!nueva) return
+
+let usuarios = JSON.parse(localStorage.getItem("usuarios")) || []
+
+usuarios.forEach(u=>{
+
+if(u.correo===correo){
+u.password = nueva
+}
+
+})
+
+localStorage.setItem("usuarios", JSON.stringify(usuarios))
+
+alert("Contraseña cambiada")
+
+location.reload()
+
+}
+
+</script>
+
+</body>
+</html>

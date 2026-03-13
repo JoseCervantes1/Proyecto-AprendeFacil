@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es" class="tema-programacion">
+
+<head>
+<meta charset="UTF-8">
+<title>Módulo 3 | Condicionales y Decisiones</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+<div class="logo">🚀 AprendeFácil</div>
+
+<nav>
+<a href="programacion.html">Curso</a>
+<a href="inicio.html">Inicio</a>
+<a href="perfil.html">Perfil</a>
+</nav>
+
+</header>
+
+<div class="aula">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+<h2>Módulo 3</h2>
+
+<a href="#u1">Unidad 1: Lógica</a>
+<a href="#u2">Unidad 2: if / else</a>
+<a href="#u3">Unidad 3: Switch</a>
+<a href="#u4">Unidad 4: Validaciones</a>
+<a href="#u5">Unidad 5: Casos</a>
+<a href="#lab">Laboratorio</a>
+<a href="#eval">Examen</a>
+
+<hr>
+
+<a href="programacion.html">⬅ Volver</a>
+
+</aside>
+
+<!-- CONTENIDO -->
+
+<main class="content">
+
+<!-- PORTADA -->
+
+<section class="lesson-box portada">
+
+<h1>Programación Profesional I</h1>
+
+<h2>Módulo 3: Toma de Decisiones</h2>
+
+<p>
+Este módulo enseña a crear programas inteligentes.
+</p>
+
+</section>
+
+<!-- UNIDAD 1 -->
+
+<section id="u1" class="lesson-box">
+
+<h2>Unidad 1: Fundamentos Lógicos</h2>
+
+<p>
+Todo programa toma decisiones.
+</p>
+
+<details>
+<summary>📘 Lógica Booleana</summary>
+
+<ul>
+<li>Verdadero (true)</li>
+<li>Falso (false)</li>
+</ul>
+
+<p>
+Toda decisión se basa en estos valores.
+</p>
+
+</details>
+
+<details>
+<summary>📘 Operadores</summary>
+
+<ul>
+<li>== Igual</li>
+<li>!= Diferente</li>
+<li>> Mayor</li>
+<li>< Menor</li>
+<li>>= Mayor o igual</li>
+<li><= Menor o igual</li>
+</ul>
+
+</details>
+
+<details>
+<summary>⚠️ Errores Frecuentes</summary>
+
+<ul>
+<li>Confundir = con ==</li>
+<li>No validar datos</li>
+<li>Olvidar paréntesis</li>
+</ul>
+
+</details>
+
+</section>
+
+<!-- UNIDAD 2 -->
+
+<section id="u2" class="lesson-box">
+
+<h2>Unidad 2: if / else</h2>
+
+<p>
+Permite ejecutar acciones según condiciones.
+</p>
+
+<details>
+<summary>📘 Sintaxis Básica</summary>
+
+<pre>
+if(edad >= 18){
+ console.log("Mayor");
+}else{
+ console.log("Menor");
+}
+</pre>
+
+</details>
+
+<details>
+<summary>📘 if Anidados</summary>
+
+<pre>
+if(nota >= 4){
+  if(asistencia >= 80){
+    aprobar();
+  }
+}
+</pre>
+
+</details>
+
+<details>
+<summary>📘 Ejemplo Real</summary>
+
+<p>
+Sistema de acceso:
+</p>
+
+<pre>
+if(usuario && password){
+ permitir();
+}else{
+ bloquear();
+}
+</pre>
+
+</details>
+
+</section>
+
+<!-- UNIDAD 3 -->
+
+<section id="u3" class="lesson-box">
+
+<h2>Unidad 3: Switch / Case</h2>
+
+<p>
+Simplifica múltiples decisiones.
+</p>
+
+<details>
+<summary>📘 Uso Básico</summary>
+
+<pre>
+switch(dia){
+ case 1: lunes(); break;
+ case 2: martes(); break;
+ default: error();
+}
+</pre>
+
+</details>
+
+<details>
+<summary>📘 Ventajas</summary>
+
+<ul>
+<li>Orden</li>
+<li>Claridad</li>
+<li>Menos errores</li>
+</ul>
+
+</details>
+
+<details>
+<summary>⚠️ Sin Break</summary>
+
+<p>
+Olvidar break genera fallos.
+</p>
+
+</details>
+
+</section>
+
+<!-- UNIDAD 4 -->
+
+<section id="u4" class="lesson-box">
+
+<h2>Unidad 4: Validación de Datos</h2>
+
+<p>
+Evita datos incorrectos.
+</p>
+
+<details>
+<summary>📘 Importancia</summary>
+
+<p>
+Datos malos = sistemas rotos.
+</p>
+
+</details>
+
+<details>
+<summary>📘 Formularios</summary>
+
+<pre>
+if(email.includes("@")){
+ validar();
+}
+</pre>
+
+</details>
+
+<details>
+<summary>📘 Seguridad</summary>
+
+<p>
+La validación previene ataques.
+</p>
+
+</details>
+
+</section>
+
+<!-- UNIDAD 5 -->
+
+<section id="u5" class="lesson-box">
+
+<h2>Unidad 5: Casos Profesionales</h2>
+
+<details>
+<summary>🏦 Banco</summary>
+
+<p>
+Validar identidad antes de transacciones.
+</p>
+
+</details>
+
+<details>
+<summary>🛒 Ecommerce</summary>
+
+<p>
+Confirmar pagos y stock.
+</p>
+
+</details>
+
+<details>
+<summary>🏫 Educación</summary>
+
+<p>
+Controlar matrículas.
+</p>
+
+</details>
+
+</section>
+
+<!-- LAB -->
+
+<section id="lab" class="lesson-box">
+
+<h2>Laboratorio Práctico</h2>
+
+<p>Ingresa tu nota:</p>
+
+<input type="number" id="nota">
+
+<p>Ingresa asistencia:</p>
+
+<input type="number" id="asist">
+
+<button onclick="evaluarNota()">
+Evaluar
+</button>
+
+<div id="salida"></div>
+
+</section>
+
+<!-- EXAMEN -->
+
+<section id="eval" class="lesson-box examen">
+
+<h2>Evaluación Final</h2>
+
+<p>1. == sirve para:</p>
+
+<select id="p1">
+<option></option>
+<option value="a">Asignar</option>
+<option value="b">Comparar</option>
+<option value="c">Eliminar</option>
+</select>
+
+<p>2. if permite:</p>
+
+<select id="p2">
+<option></option>
+<option value="a">Repetir</option>
+<option value="b">Decidir</option>
+<option value="c">Guardar</option>
+</select>
+
+<p>3. switch sirve cuando:</p>
+
+<select id="p3">
+<option></option>
+<option value="a">Pocas opciones</option>
+<option value="b">Muchas opciones</option>
+<option value="c">Ninguna</option>
+</select>
+
+<button onclick="finalizar()">
+Enviar
+</button>
+
+<div id="res"></div>
+
+</section>
+
+</main>
+
+</div>
+
+<script>
+
+/* ===== OBTENER USUARIO ACTIVO ===== */
+
+let sesion = JSON.parse(localStorage.getItem("sesion"))
+
+let usuarios = JSON.parse(localStorage.getItem("usuarios")) || []
+
+let progreso = JSON.parse(localStorage.getItem("progreso")) || {}
+
+/* IDENTIFICADOR DEL MODULO */
+
+let modulo = "programacion_mod1"
+
+
+/* ===== DETECTAR SCROLL ===== */
+
+window.addEventListener("scroll", function(){
+
+let scrollTop = window.scrollY
+
+let alturaPagina = document.body.scrollHeight - window.innerHeight
+
+let porcentajeScroll = Math.round((scrollTop / alturaPagina) * 50)
+
+if(!progreso[sesion.correo]){
+progreso[sesion.correo] = {}
+}
+
+if(!progreso[sesion.correo][modulo] || porcentajeScroll > progreso[sesion.correo][modulo]){
+
+progreso[sesion.correo][modulo] = porcentajeScroll
+
+localStorage.setItem("progreso", JSON.stringify(progreso))
+
+}
+
+})
+
+
+
+/* ===== EVALUAR TEST ===== */
+
+function evaluar(){
+
+let p1 = document.getElementById("p1").value
+let p2 = document.getElementById("p2").value
+let p3 = document.getElementById("p3").value
+
+let nota = 0
+
+if(p1=="b") nota++
+if(p2=="b") nota++
+if(p3=="a") nota++
+
+let res = document.getElementById("resultado")
+
+if(nota >= 2){
+
+res.innerHTML = "✅ Aprobado. Nivel satisfactorio."
+res.className = "ok"
+
+/* SUMAR PROGRESO DEL TEST */
+
+if(!progreso[sesion.correo]){
+progreso[sesion.correo] = {}
+}
+
+progreso[sesion.correo][modulo] = 100
+
+localStorage.setItem("progreso", JSON.stringify(progreso))
+
+}else{
+
+res.innerHTML = "❌ No aprobado. Refuerza los módulos."
+res.className = "bad"
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AprendeFacil | Inicio</title>
+
+<link rel="stylesheet" href="inicio.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo" onclick="window.location='index.html'">
+
+<span class="logo-text">Aprende<span class="azul">Facil</span></span>
+
+<span class="nave">🚀</span>
+
+</div>
+
+<nav>
+
+<a href="index.html">Inicio</a>
+<a href="cursos.html">Cursos</a>
+<a href="progreso.html">Progreso</a>
+
+</nav>
+
+<div class="user-panel">
+
+<span id="usuarioNombre"></span>
+
+<button onclick="cerrarSesion()" class="logout">
+Cerrar sesión
+</button>
+
+</div>
+
+</header>
+
+
+<section class="hero">
+
+<h1>Aprende ingeniería de forma inteligente</h1>
+
+<p>
+Estudia programación, redes y electrónica con módulos interactivos,
+explicaciones profundas y ejercicios prácticos.
+</p>
+
+</section>
+
+
+<section id="cursos" class="cursos">
+
+<h2>Cursos disponibles</h2>
+
+<div class="grid-cursos">
+
+<a href="programacion.html" class="curso-card">
+
+<h3>💻 Programación</h3>
+
+<p>
+Aprende lógica, algoritmos y desarrollo paso a paso.
+</p>
+
+</a>
+
+
+<a href="redes.html" class="curso-card">
+
+<h3>🌐 Redes</h3>
+
+<p>
+Comprende cómo funcionan las redes y los protocolos.
+</p>
+
+</a>
+
+
+<a href="electronica.html" class="curso-card">
+
+<h3>⚡ Electrónica</h3>
+
+<p>
+Circuitos, componentes y fundamentos eléctricos.
+</p>
+
+</a>
+
+</div>
+
+</section>
+
+
+<footer>
+
+<p>
+AprendeFacil © Plataforma de aprendizaje de ingeniería
+</p>
+
+</footer>
+
+
+<script>
+
+let sesion = JSON.parse(localStorage.getItem("sesion"))
+
+if(!sesion){
+
+window.location.href = "login.html"
+
+}
+
+document.getElementById("usuarioNombre").innerHTML =
+"👋 " + sesion.nombre
+
+
+function cerrarSesion(){
+
+localStorage.removeItem("sesion")
+
+window.location.href = "login.html"
+
+}
+
+</script>
+
+</body>
+</html>

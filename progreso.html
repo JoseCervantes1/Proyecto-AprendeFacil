@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AprendeFacil | Progreso</title>
+
+<link rel="stylesheet" href="progreso.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">
+Aprende<span>Facil</span>
+</div>
+
+<nav>
+
+<a href="index.html">Inicio</a>
+<a href="cursos.html">Cursos</a>
+<a href="progreso.html" class="active">Progreso</a>
+<a href="perfil.html">Perfil</a>
+
+</nav>
+
+<div class="user-panel">
+
+<span id="usuarioNombre"></span>
+
+<button onclick="cerrarSesion()" class="logout">
+Cerrar sesión
+</button>
+
+</div>
+
+</header>
+
+
+<section class="panel">
+
+<h1>📊 Tu progreso de aprendizaje</h1>
+
+<p class="sub">
+Aquí puedes ver cuánto has avanzado en cada curso.
+</p>
+
+</section>
+
+
+<section class="progreso-container">
+
+
+<div class="curso">
+
+<h2>💻 Programación</h2>
+
+<div class="barra">
+
+<div id="prog-programacion" class="progreso"></div>
+
+</div>
+
+<p id="prog-programacion-texto"></p>
+
+</div>
+
+
+
+<div class="curso">
+
+<h2>🌐 Redes</h2>
+
+<div class="barra">
+
+<div id="prog-redes" class="progreso"></div>
+
+</div>
+
+<p id="prog-redes-texto"></p>
+
+</div>
+
+
+
+<div class="curso">
+
+<h2>⚡ Electrónica</h2>
+
+<div class="barra">
+
+<div id="prog-electronica" class="progreso"></div>
+
+</div>
+
+<p id="prog-electronica-texto"></p>
+
+</div>
+
+
+</section>
+
+
+<footer>
+
+<p>
+AprendeFacil © Plataforma de aprendizaje de ingeniería
+</p>
+
+</footer>
+
+
+<script>
+
+/* ========= SESION ========= */
+
+let sesion = JSON.parse(localStorage.getItem("sesion"))
+
+if(!sesion){
+
+window.location.href = "login.html"
+
+}
+
+document.getElementById("usuarioNombre").innerHTML =
+"👋 " + sesion.nombre
+
+
+
+/* ========= PROGRESO ========= */
+
+let progreso = JSON.parse(localStorage.getItem("progreso")) || {}
+
+let usuario = progreso[sesion.correo] || {}
+
+
+/* PROGRAMACION */
+
+let progProgramacion = usuario.programacion_mod1 || 0
+
+document.getElementById("prog-programacion").style.width =
+progProgramacion + "%"
+
+document.getElementById("prog-programacion-texto").innerHTML =
+progProgramacion + "% completado"
+
+
+
+/* REDES */
+
+let progRedes = usuario.redes_mod1 || 0
+
+document.getElementById("prog-redes").style.width =
+progRedes + "%"
+
+document.getElementById("prog-redes-texto").innerHTML =
+progRedes + "% completado"
+
+
+
+/* ELECTRONICA */
+
+let progElectronica = usuario.electronica_mod1 || 0
+
+document.getElementById("prog-electronica").style.width =
+progElectronica + "%"
+
+document.getElementById("prog-electronica-texto").innerHTML =
+progElectronica + "% completado"
+
+
+
+/* ========= CERRAR SESION ========= */
+
+function cerrarSesion(){
+
+localStorage.removeItem("sesion")
+
+window.location.href = "login.html"
+
+}
+
+</script>
+
+</body>
+</html>

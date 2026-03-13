@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cursos | AprendeFacil</title>
+
+<link rel="stylesheet" href="cursos.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">
+Aprende<span>Facil</span>
+</div>
+
+<nav>
+
+<a href="index.html">Inicio</a>
+<a href="cursos.html">Cursos</a>
+<a href="progreso.html">Progreso</a>
+
+</nav>
+
+<div class="usuario" id="usuarioNombre"></div>
+
+</header>
+
+
+<section class="titulo">
+
+<h1>Explora nuestros cursos</h1>
+
+<p>
+Selecciona un curso para comenzar tu aprendizaje en ingeniería
+</p>
+
+</section>
+
+
+<section class="contenedor-cursos">
+
+<div class="curso">
+
+<div class="icono">💻</div>
+
+<h2>Programación</h2>
+
+<p>
+Aprende lógica de programación, estructuras de control,
+algoritmos y desarrollo paso a paso.
+</p>
+
+<div class="info">
+
+<span>Dificultad: Básico</span>
+<span>Duración: 8 módulos</span>
+
+</div>
+
+<a href="programacion.html" class="boton">
+Entrar al curso
+</a>
+
+</div>
+
+
+<div class="curso">
+
+<div class="icono">🌐</div>
+
+<h2>Redes</h2>
+
+<p>
+Comprende cómo funcionan las redes, protocolos,
+direcciones IP y arquitectura de internet.
+</p>
+
+<div class="info">
+
+<span>Dificultad: Básico</span>
+<span>Duración: 6 módulos</span>
+
+</div>
+
+<a href="redes.html" class="boton">
+Entrar al curso
+</a>
+
+</div>
+
+
+<div class="curso">
+
+<div class="icono">⚡</div>
+
+<h2>Electrónica</h2>
+
+<p>
+Estudia voltaje, corriente, resistencias
+y circuitos eléctricos fundamentales.
+</p>
+
+<div class="info">
+
+<span>Dificultad: Básico</span>
+<span>Duración: 7 módulos</span>
+
+</div>
+
+<a href="electronica.html" class="boton">
+Entrar al curso
+</a>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+AprendeFacil © Plataforma educativa
+</p>
+
+</footer>
+
+
+<script>
+
+let sesion = JSON.parse(localStorage.getItem("sesion"))
+
+if(!sesion){
+
+window.location.href = "login.html"
+
+}
+
+document.getElementById("usuarioNombre").innerHTML =
+"👋 " + sesion.nombre
+
+</script>
+
+</body>
+</html>

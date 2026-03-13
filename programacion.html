@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es" class="tema-programacion">
+
+<head>
+<meta charset="UTF-8">
+<title>AprendeFácil | Programación</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= TOP ================= -->
+
+<header class="topbar">
+
+<div class="logo">🚀 AprendeFácil</div>
+
+<nav>
+<a href="inicio.html">Inicio</a>
+<a href="cursos.html">Cursos</a>
+<a href="perfil.html">Perfil</a>
+</nav>
+
+</header>
+
+<!-- ================= AULA ================= -->
+
+<div class="aula">
+
+<!-- ===== MENU ===== -->
+
+<aside class="sidebar">
+
+<h3>Curso de Programación</h3>
+
+<a href="mod1.html">📘 Módulo 1: Algoritmos</a>
+<a href="mod2.html">📘 Módulo 2: Variables</a>
+<a href="mod3.html">📘 Módulo 3: Condiciones</a>
+<a href="mod4.html">📘 Módulo 4: Ciclos</a>
+
+</aside>
+
+<!-- ===== CONTENIDO ===== -->
+
+<main class="content">
+
+<!-- ================= INTRO ================= -->
+
+<section id="intro" class="lesson-box">
+
+<h2>Curso Profesional de Programación</h2>
+
+<p>
+Este curso está diseñado bajo estándares de formación técnica.
+No aprenderás a memorizar código.
+Aprenderás a pensar como programador.
+</p>
+
+<p>
+Cada módulo desarrolla una competencia específica.
+Al finalizar, estarás preparado para cursos avanzados.
+</p>
+
+</section>
+
+<!-- ================= MOD 1 ================= -->
+
+<section id="mod1" class="lesson-box">
+
+<h2>Módulo 1: Algoritmos y Pensamiento Computacional</h2>
+
+<p>
+Todo sistema informático inicia con un algoritmo.
+Un algoritmo es una secuencia estructurada de pasos lógicos
+destinados a resolver un problema.
+</p>
+
+<p>
+Antes de escribir código, el ingeniero diseña el proceso.
+Esto reduce errores y mejora eficiencia.
+</p>
+
+<h3>Características de un algoritmo</h3>
+
+<ul>
+<li>Preciso</li>
+<li>Ordenado</li>
+<li>Finito</li>
+<li>Comprensible</li>
+</ul>
+
+<h3>Ejemplo Práctico</h3>
+
+<pre>
+Inicio
+  Leer número
+  Si número > 0
+     Mostrar "Positivo"
+  SiNo
+     Mostrar "Negativo"
+Fin
+</pre>
+
+<p>
+Este pseudocódigo es la base de cualquier lenguaje real.
+</p>
+
+</section>
+
+<!-- ================= MOD 2 ================= -->
+
+<section id="mod2" class="lesson-box">
+
+<h2>Módulo 2: Variables y Tipos de Datos</h2>
+
+<p>
+Las variables representan espacios de memoria.
+Permiten almacenar información durante la ejecución.
+</p>
+
+<h3>Tipos principales</h3>
+
+<ul>
+<li>Enteros</li>
+<li>Decimales</li>
+<li>Cadenas</li>
+<li>Booleanos</li>
+</ul>
+
+<h3>Ejemplo en JavaScript</h3>
+
+<pre>
+let edad = 18;
+let nombre = "Laura";
+let activo = true;
+</pre>
+
+<p>
+La correcta gestión de variables es fundamental
+para crear software estable.
+</p>
+
+</section>
+
+<!-- ================= MOD 3 ================= -->
+
+<section id="mod3" class="lesson-box">
+
+<h2>Módulo 3: Estructuras Condicionales</h2>
+
+<p>
+Las estructuras condicionales permiten al sistema
+evaluar situaciones y tomar decisiones.
+</p>
+
+<h3>Estructura if-else</h3>
+
+<pre>
+if(promedio >= 3.0){
+  aprobar();
+}else{
+  reprobar();
+}
+</pre>
+
+<p>
+Este mecanismo se usa en validaciones,
+seguridad y control de procesos.
+</p>
+
+</section>
+
+<!-- ================= MOD 4 ================= -->
+
+<section id="mod4" class="lesson-box">
+
+<h2>Módulo 4: Ciclos e Iteraciones</h2>
+
+<p>
+Los ciclos automatizan tareas repetitivas.
+Reducen tiempo y errores humanos.
+</p>
+
+<h3>Ciclo for</h3>
+
+<pre>
+for(let i=1; i<=10; i++){
+  console.log(i);
+}
+</pre>
+
+<h3>Ciclo while</h3>
+
+<pre>
+let x = 1;
+
+while(x <= 5){
+  console.log(x);
+  x++;
+}
+</pre>
+
+<p>
+El uso correcto de ciclos mejora el rendimiento.
+</p>
+
+</section>
+
+<!-- ================= EVAL ================= -->
+
+<section id="eval" class="lesson-box">
+
+<h2>Evaluación Final del Curso</h2>
+
+<div class="quiz">
+
+<p><strong>1.</strong> ¿Qué es un algoritmo?</p>
+
+<select id="p1">
+<option value="">Seleccione</option>
+<option value="a">Un programa</option>
+<option value="b">Pasos ordenados</option>
+<option value="c">Un error</option>
+</select>
+
+<p><strong>2.</strong> ¿Qué almacena una variable?</p>
+
+<select id="p2">
+<option value="">Seleccione</option>
+<option value="a">Errores</option>
+<option value="b">Datos</option>
+<option value="c">Pantalla</option>
+</select>
+
+<p><strong>3.</strong> ¿Para qué sirven los ciclos?</p>
+
+<select id="p3">
+<option value="">Seleccione</option>
+<option value="a">Repetir procesos</option>
+<option value="b">Borrar datos</option>
+<option value="c">Mostrar texto</option>
+</select>
+
+<button onclick="evaluar()">
+Enviar Evaluación
+</button>
+
+<div id="resultado"></div>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+<!-- ================= JS ================= -->
+
+<script>
+
+/* ===== OBTENER USUARIO ACTIVO ===== */
+
+let sesion = JSON.parse(localStorage.getItem("sesion"))
+
+let usuarios = JSON.parse(localStorage.getItem("usuarios")) || []
+
+let progreso = JSON.parse(localStorage.getItem("progreso")) || {}
+
+/* IDENTIFICADOR DEL MODULO */
+
+let modulo = "programacion_mod1"
+
+
+/* ===== DETECTAR SCROLL ===== */
+
+window.addEventListener("scroll", function(){
+
+let scrollTop = window.scrollY
+
+let alturaPagina = document.body.scrollHeight - window.innerHeight
+
+let porcentajeScroll = Math.round((scrollTop / alturaPagina) * 50)
+
+if(!progreso[sesion.correo]){
+progreso[sesion.correo] = {}
+}
+
+if(!progreso[sesion.correo][modulo] || porcentajeScroll > progreso[sesion.correo][modulo]){
+
+progreso[sesion.correo][modulo] = porcentajeScroll
+
+localStorage.setItem("progreso", JSON.stringify(progreso))
+
+}
+
+})
+
+
+
+/* ===== EVALUAR TEST ===== */
+
+function evaluar(){
+
+let p1 = document.getElementById("p1").value
+let p2 = document.getElementById("p2").value
+let p3 = document.getElementById("p3").value
+
+let nota = 0
+
+if(p1=="b") nota++
+if(p2=="b") nota++
+if(p3=="a") nota++
+
+let res = document.getElementById("resultado")
+
+if(nota >= 2){
+
+res.innerHTML = "✅ Aprobado. Nivel satisfactorio."
+res.className = "ok"
+
+/* SUMAR PROGRESO DEL TEST */
+
+if(!progreso[sesion.correo]){
+progreso[sesion.correo] = {}
+}
+
+progreso[sesion.correo][modulo] = 100
+
+localStorage.setItem("progreso", JSON.stringify(progreso))
+
+}else{
+
+res.innerHTML = "❌ No aprobado. Refuerza los módulos."
+res.className = "bad"
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es" class="tema-programacion">
+
+<head>
+<meta charset="UTF-8">
+<title>Módulo 2 | Variables</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+<div class="logo">🚀 AprendeFácil</div>
+
+<nav>
+<a href="programacion.html">Curso</a>
+<a href="inicio.html">Inicio</a>
+<a href="perfil.html">Perfil</a>
+
+</nav>
+
+</header>
+
+<div class="aula">
+
+<!-- MENU -->
+
+<aside class="sidebar">
+
+<h3>Módulo 2</h3>
+
+<a href="#teoria">📘 Teoría</a>
+<a href="#tipos">📊 Tipos</a>
+<a href="#ejemplos">💻 Ejemplos</a>
+<a href="#casos">📂 Casos</a>
+<a href="#practica">📝 Práctica</a>
+<a href="#examen">✅ Examen</a>
+<a href="programacion.html" class="btn-volver">
+⬅ Volver al Curso
+</a>
+
+
+</aside>
+
+<!-- CONTENIDO -->
+
+<main class="content">
+
+<!-- TEORIA -->
+
+<section id="teoria" class="lesson-box">
+
+<h2>Variables: Fundamentos</h2>
+
+<p>
+Una variable es una ubicación en memoria
+destinada a almacenar información.
+</p>
+
+<p>
+Permite que un programa recuerde datos
+durante su ejecución.
+</p>
+
+<p>
+Sin variables, el software no puede procesar información.
+</p>
+
+</section>
+
+<!-- TIPOS -->
+
+<section id="tipos" class="lesson-box">
+
+<h2>Tipos de Datos</h2>
+
+<ul>
+<li>Enteros (int)</li>
+<li>Decimales (float)</li>
+<li>Texto (string)</li>
+<li>Lógicos (boolean)</li>
+</ul>
+
+<p>
+Cada tipo ocupa espacio distinto en memoria.
+</p>
+
+</section>
+
+<!-- EJEMPLOS -->
+
+<section id="ejemplos" class="lesson-box">
+
+<h2>Ejemplos Prácticos</h2>
+
+<pre>
+let edad = 17;
+let promedio = 4.5;
+let nombre = "Pedro";
+let activo = true;
+</pre>
+
+<p>
+El uso correcto evita errores.
+</p>
+
+</section>
+
+<!-- CASOS -->
+
+<section id="casos" class="lesson-box">
+
+<h2>Casos Reales</h2>
+
+<p>
+En un sistema bancario:
+</p>
+
+<pre>
+let saldo = 1500000;
+let cuentaActiva = true;
+</pre>
+
+<p>
+Estas variables protegen transacciones.
+</p>
+
+</section>
+
+<!-- PRACTICA -->
+
+<section id="practica" class="lesson-box">
+
+<h2>Práctica Guiada</h2>
+
+<p>Ingresa tu nombre:</p>
+
+<input id="nombre">
+
+<p>Ingresa tu edad:</p>
+
+<input type="number" id="edad">
+
+<button onclick="mostrar()">
+Procesar
+</button>
+
+<div id="salida"></div>
+
+</section>
+
+<!-- EXAMEN -->
+
+<section id="examen" class="lesson-box">
+
+<h2>Examen del Módulo</h2>
+
+<div class="quiz">
+
+<p>1. ¿Qué almacena una variable?</p>
+
+<select id="p1">
+<option></option>
+<option value="a">Errores</option>
+<option value="b">Datos</option>
+<option value="c">Pantalla</option>
+</select>
+
+<p>2. ¿Cuál es un tipo lógico?</p>
+
+<select id="p2">
+<option></option>
+<option value="a">String</option>
+<option value="b">Boolean</option>
+<option value="c">Float</option>
+</select>
+
+<p>3. ¿Qué hace let?</p>
+
+<select id="p3">
+<option></option>
+<option value="a">Crear variable</option>
+<option value="b">Borrar datos</option>
+<option value="c">Imprimir</option>
+</select>
+
+<button onclick="evaluar()">
+Enviar
+</button>
+
+<div id="resultado"></div>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+<script>
+
+/* ===== OBTENER USUARIO ACTIVO ===== */
+
+let sesion = JSON.parse(localStorage.getItem("sesion"))
+
+let usuarios = JSON.parse(localStorage.getItem("usuarios")) || []
+
+let progreso = JSON.parse(localStorage.getItem("progreso")) || {}
+
+/* IDENTIFICADOR DEL MODULO */
+
+let modulo = "programacion_mod1"
+
+
+/* ===== DETECTAR SCROLL ===== */
+
+window.addEventListener("scroll", function(){
+
+let scrollTop = window.scrollY
+
+let alturaPagina = document.body.scrollHeight - window.innerHeight
+
+let porcentajeScroll = Math.round((scrollTop / alturaPagina) * 50)
+
+if(!progreso[sesion.correo]){
+progreso[sesion.correo] = {}
+}
+
+if(!progreso[sesion.correo][modulo] || porcentajeScroll > progreso[sesion.correo][modulo]){
+
+progreso[sesion.correo][modulo] = porcentajeScroll
+
+localStorage.setItem("progreso", JSON.stringify(progreso))
+
+}
+
+})
+
+
+
+/* ===== EVALUAR TEST ===== */
+
+function evaluar(){
+
+let p1 = document.getElementById("p1").value
+let p2 = document.getElementById("p2").value
+let p3 = document.getElementById("p3").value
+
+let nota = 0
+
+if(p1=="b") nota++
+if(p2=="b") nota++
+if(p3=="a") nota++
+
+let res = document.getElementById("resultado")
+
+if(nota >= 2){
+
+res.innerHTML = "✅ Aprobado. Nivel satisfactorio."
+res.className = "ok"
+
+/* SUMAR PROGRESO DEL TEST */
+
+if(!progreso[sesion.correo]){
+progreso[sesion.correo] = {}
+}
+
+progreso[sesion.correo][modulo] = 100
+
+localStorage.setItem("progreso", JSON.stringify(progreso))
+
+}else{
+
+res.innerHTML = "❌ No aprobado. Refuerza los módulos."
+res.className = "bad"
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

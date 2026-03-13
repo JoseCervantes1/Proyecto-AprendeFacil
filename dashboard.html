@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AprendeFacil | Dashboard</title>
+
+<link rel="stylesheet" href="dashboard.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">
+Aprende<span>Facil</span>
+</div>
+
+<nav>
+
+<a href="index.html">Inicio</a>
+<a href="cursos.html">Cursos</a>
+<a href="progreso.html">Progreso</a>
+<a href="dashboard.html" class="active">Dashboard</a>
+
+</nav>
+
+<div class="user-panel">
+
+<span id="usuarioNombre"></span>
+
+<button onclick="cerrarSesion()" class="logout">
+Cerrar sesión
+</button>
+
+</div>
+
+</header>
+
+
+<section class="bienvenida">
+
+<h1 id="saludo"></h1>
+
+<p>
+Bienvenido a tu centro de aprendizaje. Aquí puedes ver todo tu avance.
+</p>
+
+</section>
+
+
+<section class="estadisticas">
+
+<div class="card">
+
+<h3>📚 Cursos activos</h3>
+<p id="cursosActivos">0</p>
+
+</div>
+
+<div class="card">
+
+<h3>🧠 Módulos completados</h3>
+<p id="modulosCompletos">0</p>
+
+</div>
+
+<div class="card">
+
+<h3>📊 Progreso total</h3>
+<p id="progresoTotal">0%</p>
+
+</div>
+
+</section>
+
+
+<section class="panel-progreso">
+
+<h2>Progreso por curso</h2>
+
+
+<div class="curso">
+
+<h3>💻 Programación</h3>
+
+<div class="barra">
+<div id="barraProg"></div>
+</div>
+
+<p id="textoProg"></p>
+
+</div>
+
+
+
+<div class="curso">
+
+<h3>🌐 Redes</h3>
+
+<div class="barra">
+<div id="barraRedes"></div>
+</div>
+
+<p id="textoRedes"></p>
+
+</div>
+
+
+
+<div class="curso">
+
+<h3>⚡ Electrónica</h3>
+
+<div class="barra">
+<div id="barraElec"></div>
+</div>
+
+<p id="textoElec"></p>
+
+</div>
+
+</section>
+
+
+<section class="logros">
+
+<h2>🏆 Logros</h2>
+
+<ul id="listaLogros">
+
+<li>🔒 Completa tu primer módulo</li>
+<li>🔒 Llega al 50% de progreso</li>
+<li>🔒 Termina un curso completo</li>
+
+</ul>
+
+</section>
+
+
+<script>
+
+/* SESION */
+
+let sesion = JSON.parse(localStorage.getItem("sesion"))
+
+if(!sesion){
+window.location.href="login.html"
+}
+
+document.getElementById("usuarioNombre").innerHTML =
+"👋 " + sesion.nombre
+
+document.getElementById("saludo").innerHTML =
+"Hola " + sesion.nombre + ", este es tu dashboard"
+
+
+
+/* PROGRESO */
+
+let progreso = JSON.parse(localStorage.getItem("progreso")) || {}
+
+let usuario = progreso[sesion.correo] || {}
+
+let prog = usuario.programacion_mod1 || 0
+let red = usuario.redes_mod1 || 0
+let ele = usuario.electronica_mod1 || 0
+
+
+
+/* BARRAS */
+
+document.getElementById("barraProg").style.width = prog+"%"
+document.getElementById("barraRedes").style.width = red+"%"
+document.getElementById("barraElec").style.width = ele+"%"
+
+document.getElementById("textoProg").innerHTML = prog+"% completado"
+document.getElementById("textoRedes").innerHTML = red+"% completado"
+document.getElementById("textoElec").innerHTML = ele+"% completado"
+
+
+
+/* CALCULOS */
+
+let cursosActivos = 0
+let modulos = 0
+
+if(prog>0){cursosActivos++; modulos++}
+if(red>0){cursosActivos++; modulos++}
+if(ele>0){cursosActivos++; modulos++}
+
+let promedio = Math.round((prog+red+ele)/3)
+
+
+
+document.getElementById("cursosActivos").innerHTML = cursosActivos
+document.getElementById("modulosCompletos").innerHTML = modulos
+document.getElementById("progresoTotal").innerHTML = promedio+"%"
+
+
+/* LOGROS */
+
+let logros = document.getElementById("listaLogros")
+
+if(modulos >=1){
+logros.children[0].innerHTML="🏆 Primer módulo completado"
+}
+
+if(promedio >=50){
+logros.children[1].innerHTML="🏆 50% del aprendizaje alcanzado"
+}
+
+if(promedio ==100){
+logros.children[2].innerHTML="🏆 Curso completado"
+}
+
+
+/* CERRAR SESION */
+
+function cerrarSesion(){
+
+localStorage.removeItem("sesion")
+
+window.location.href="login.html"
+
+}
+
+</script>
+
+</body>
+</html>

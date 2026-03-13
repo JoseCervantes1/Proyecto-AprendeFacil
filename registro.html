@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Registro | AprendeFacil</title>
+
+<link rel="stylesheet" href="registro.css">
+
+</head>
+
+<body>
+
+<div class="registro-container">
+
+<div class="registro-card">
+
+<h1>Crear tu cuenta</h1>
+
+<p class="subtitle">
+Empieza a aprender ingeniería hoy
+</p>
+
+<form id="registroForm">
+
+<label>Nombre de usuario</label>
+<input type="text" id="nombre" placeholder="Tu nombre de usuario" required>
+
+<label>Correo electrónico</label>
+<input type="email" id="correo" placeholder="correo@ejemplo.com" required>
+
+<label>Contraseña</label>
+<input type="password" id="password" placeholder="Mínimo 6 caracteres" required>
+
+<button type="submit">
+Crear cuenta
+</button>
+
+</form>
+
+<div id="mensaje"></div>
+
+<p class="login-link">
+¿Ya tienes cuenta?
+<a href="login.html">Inicia sesión</a>
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const form = document.getElementById("registroForm")
+const mensaje = document.getElementById("mensaje")
+
+form.addEventListener("submit", function(e){
+
+e.preventDefault()
+
+let nombre = document.getElementById("nombre").value.trim()
+let correo = document.getElementById("correo").value.trim()
+let password = document.getElementById("password").value.trim()
+
+let usuarios = JSON.parse(localStorage.getItem("usuarios")) || []
+
+let nombreExiste = usuarios.find(user => user.nombre === nombre)
+let correoExiste = usuarios.find(user => user.correo === correo)
+
+if(nombreExiste){
+
+mensaje.innerHTML = "❌ Este nombre de usuario ya está en uso"
+mensaje.style.color = "red"
+return
+
+}
+
+if(correoExiste){
+
+mensaje.innerHTML = "❌ Este correo ya está registrado"
+mensaje.style.color = "red"
+return
+
+}
+
+let nuevoUsuario = {
+
+nombre:nombre,
+correo:correo,
+password:password
+
+}
+
+usuarios.push(nuevoUsuario)
+
+localStorage.setItem("usuarios", JSON.stringify(usuarios))
+
+mensaje.innerHTML = "✔ Cuenta creada correctamente"
+mensaje.style.color = "green"
+
+form.reset()
+
+setTimeout(function(){
+
+window.location.href = "login.html"
+
+},2000)
+
+})
+
+</script>
+
+</body>
+</html>
